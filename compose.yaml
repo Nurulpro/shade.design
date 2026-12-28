@@ -1,0 +1,36 @@
+# Production stack for shade.design on the shared VPS.
+#
+# - proxy-nginx (network "web") forwards shade.design to shade_app:8080
+# - database lives in the shared PostgreSQL container "shared-postgres" (network "dbnet")
+#
+#   cp .env.docker.example .env   (fill in DB password and APP_KEY)
+#   docker compose up -d --build
+#
+# Full steps: deploy/README.md
+
+name: shade
+
+services:
+    app:
+        build: .
+        image: ${APP_IMAGE:-ghcr.io/nurulpro/shade-app:latest}
+        container_name: shade_app
+        restart: unless-stopped
+        env_file: .env
+        environment:
+            AUTORUN_ENABLED: 'true' # on start: storage:link, migrate --force, optimize
+            PHP_OPCACHE_ENABLE: '1'
+        volumes:
+            - storage:/var/www/html/storage
+        networks:
+            - web
+            - dbnet
+
+networks:
+    web:
+        external: true
+    dbnet:
+        external: true
+
+volumes:
+    storage:
