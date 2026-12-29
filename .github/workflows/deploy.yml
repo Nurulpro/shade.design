@@ -65,6 +65,9 @@ jobs:
           script: |
             set -e
             cd /opt/apps/shade
-            docker compose pull app
+            # The image is public: pull without the saved ghcr.io login, which the registry rejects
+            anon=$(mktemp -d)
+            DOCKER_CONFIG="$anon" docker compose pull app
+            rmdir "$anon" 2>/dev/null || true
             docker compose up -d app
             docker image prune -f
