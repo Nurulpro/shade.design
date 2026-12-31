@@ -6,8 +6,8 @@ import { Hero } from '@/components/landing/hero';
 // import { Contact } from '@/components/landing/site-footer';
 import { SiteFooter } from '@/components/landing/site-footer';
 import { SiteHeader } from '@/components/landing/site-header';
+import { About } from '@/components/landing/studio';
 // import {
-//     About,
 //     Fees,
 //     Moods,
 //     Process,
@@ -23,7 +23,7 @@ export default function Landing() {
                 <SiteHeader />
                 <main>
                     <Hero />
-                    {/* <About /> */}
+                    <About />
                     {/* <Rooms /> */}
                     {/* <Drawings /> */}
                     {/* <Commercial /> */}
